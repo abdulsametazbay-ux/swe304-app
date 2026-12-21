@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloController {
 
-    @GetMapping("/")
-    public String hello() {
+    @GetMapping("/status")
+    public String status() {
         return "SWE304 Proje 4 calisiyor!";
     }
 }
