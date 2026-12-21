@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdülsamet Azbay</title>
+  <title>Abdülsamet Azbay — Software Engineering Portfolio</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,97 +12,332 @@
     }
 
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #f3f5f8;
-      color: #1f2937;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
+      padding: 36px 20px;
+      line-height: 1.6;
     }
 
-    .kart {
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
       background-color: #ffffff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 16px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 44px 40px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* HEADER / PROFILE */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .foto {
-      width: 160px;
-      height: 160px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
-      border: 4px solid #e5e7eb;
-      margin-bottom: 20px;
+      border: 4px solid #dbeafe;
+      flex-shrink: 0;
     }
 
-    h1 {
-      font-size: 28px;
-      color: #111827;
-      margin-bottom: 8px;
+    .profile-info h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
     }
 
-    .okul {
+    .subtitle {
       font-size: 16px;
-      color: #4b5563;
-      margin-bottom: 28px;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* SECTIONS */
+    section {
+      padding-top: 28px;
     }
 
     h2 {
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #6b7280;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 24px;
-      margin-bottom: 16px;
+      color: #475569;
+      margin-bottom: 14px;
     }
 
-    .yetenekler {
+    .about-text {
+      font-size: 15px;
+      color: #334155;
+    }
+
+    /* EDUCATION */
+    .edu-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .edu-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .edu-item strong {
+      display: block;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .edu-item span {
+      display: block;
+      font-size: 14px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* DETAILED SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    /* SKILL TAGS */
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
-    .yetenekler span {
+    .tags span {
       background-color: #eff6ff;
       color: #1d4ed8;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 14px;
+      border: 1px solid #dbeafe;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* LANGUAGES */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .lang-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .lang-item strong {
+      display: block;
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .lang-item span {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #64748b;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    footer a {
+      color: #1d4ed8;
+      text-decoration: none;
       font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 28px 22px;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .skills-grid,
+      .lang-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="kart">
-    <img class="foto" src="profil.jpg" alt="Abdülsamet Azbay" />
-    <h1>Abdülsamet Azbay</h1>
-    <p class="okul">Sakarya Üniversitesi — Yazılım Mühendisliği (1. Sınıf)</p>
+  <main class="container">
+    <header class="profile-header">
+      <img class="foto" src="profil.jpg" alt="Abdülsamet Azbay" />
+      <div class="profile-info">
+        <h1>Abdülsamet Azbay</h1>
+        <p class="subtitle">First-Year Software Engineering Student</p>
+        <p class="meta">Sakarya University · Sakarya, Türkiye</p>
+      </div>
+    </header>
 
-    <h2>Yeteneklerim</h2>
-    <div class="yetenekler">
-      <span>C</span>
-      <span>C++</span>
-      <span>Java</span>
-      <span>Python</span>
-      <span>HTML / CSS / JavaScript</span>
-      <span>Spring Boot</span>
-      <span>Git &amp; GitHub</span>
-      <span>Docker</span>
-      <span>Jenkins</span>
-      <span>Kubernetes (Minikube)</span>
-      <span>Ubuntu Linux</span>
-      <span>AWS</span>
-      <span>Roblox Studio</span>
-    </div>
-  </div>
+    <section>
+      <h2>About Me</h2>
+      <p class="about-text">
+        I am a first-year undergraduate student in Software Engineering at Sakarya University,
+        having completed the university's one-year English Preparatory Program. I am currently
+        strengthening my core programming skills through C++ coursework while building hands-on
+        experience in Java/Spring Boot, web development, Linux environments, and automated CI/CD
+        deployment with Docker, Jenkins, and Kubernetes.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <strong>B.Sc. in Software Engineering (Year 1)</strong>
+          <span>Sakarya University · Ongoing undergraduate coursework in programming, algorithms, mathematics, and physics</span>
+        </div>
+        <div class="edu-item">
+          <strong>English Preparatory Program (Completed — 1 Year)</strong>
+          <span>Sakarya University · Intensive academic and communication-focused English training</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Competencies</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>C++ &amp; C Programming</h3>
+          <p>Actively taking university-level C++ coursework with solid proficiency in structured programming, problem solving, algorithms, and flowcharts.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Java &amp; Spring Boot</h3>
+          <p>Developing simple web services and REST endpoints, including the Spring Boot backend powering this SWE304 portfolio application.</p>
+        </div>
+        <div class="skill-card">
+          <h3>DevOps, CI/CD &amp; Cloud</h3>
+          <p>Practical experience with Git &amp; GitHub workflows, Docker containerization, Jenkins pipelines, Kubernetes (Minikube), Ubuntu Linux, and AWS basics.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Web &amp; Python Fundamentals</h3>
+          <p>Building responsive pages with HTML, CSS, and JavaScript, alongside foundational scripting and exercises in Python.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Engineering Foundations</h3>
+          <p>Studying core quantitative subjects including Calculus I, Linear Algebra, and Physics I to support analytical software thinking.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Game Scripting &amp; Projects</h3>
+          <p>Exploring interactive mechanics, game progression systems, and independent project development in Roblox Studio.</p>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span>C++</span>
+        <span>C</span>
+        <span>Java</span>
+        <span>Spring Boot</span>
+        <span>Python</span>
+        <span>HTML / CSS / JS</span>
+        <span>Git &amp; GitHub</span>
+        <span>Docker</span>
+        <span>Jenkins</span>
+        <span>Kubernetes (Minikube)</span>
+        <span>Ubuntu Linux</span>
+        <span>AWS</span>
+        <span>Roblox Studio</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <strong>Turkish</strong>
+          <span>Native proficiency</span>
+        </div>
+        <div class="lang-item">
+          <strong>English</strong>
+          <span>Working proficiency (B1+ level, 1-year preparatory program graduate; reading technical docs and coursework)</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Deployed automatically via GitHub → Jenkins → Docker Hub → Minikube</span>
+      <div class="footer-links">
+        <a href="/status" target="_blank" rel="noopener">Backend Status</a>
+        <a href="https://github.com/abdulsametazbay-ux/swe304-app" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
